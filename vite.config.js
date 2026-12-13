@@ -12,6 +12,7 @@ const pages = Object.fromEntries(
 
 export default defineConfig({
   root,
+  base: process.env.GITHUB_PAGES_BASE_PATH || "/",
   plugins: [
     {
       name: "walilink-auth-shell",
@@ -22,7 +23,7 @@ export default defineConfig({
           tags: [
             {
               tag: "script",
-              attrs: { type: "module", src: "/src/auth-shell.js?v=20261209-login-button" },
+              attrs: { type: "module", src: "/src/auth-shell.js?v=20261213-login-button" },
               injectTo: "body",
             },
           ],

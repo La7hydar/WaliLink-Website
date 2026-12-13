@@ -3,6 +3,7 @@ import {
   getSupabaseFunctionName,
   loginUrl,
   onlineAdmissionsEnabled,
+  sitePath,
   supabase,
 } from "./supabase.js";
 import { enhancePasswordInputs } from "./password-toggle.js";
@@ -292,8 +293,12 @@ document.querySelector("#magic-link-form").addEventListener("submit", async (eve
   button.disabled = true;
   try {
     const email = document.querySelector("#portal-email").value.trim();
-    const redirectTo = `${location.origin}/appointment.html?auth_next=${encodeURIComponent("/pendaftaran-resmi.html")}`;
-    const { error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo } });
+    const redirectTo = new URL(sitePath("appointment.html"), location.origin);
+    redirectTo.searchParams.set("auth_next", sitePath("pendaftaran-resmi.html"));
+    const { error } = await supabase.auth.signInWithOtp({
+      email,
+      options: { emailRedirectTo: redirectTo.href },
+    });
     if (error) throw error;
     showStatus("Tautan masuk telah dikirim. Buka email tersebut pada perangkat/browser ini.", "success");
   } catch (error) {

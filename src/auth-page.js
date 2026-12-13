@@ -1,4 +1,4 @@
-import { supabase, getSafeReturnPath, errorMessage } from "./supabase.js";
+import { supabase, getSafeReturnPath, errorMessage, sitePath } from "./supabase.js";
 import { enhancePasswordInputs } from "./password-toggle.js";
 
 enhancePasswordInputs();
@@ -95,8 +95,8 @@ function startResendCooldown(availableAt = Date.now() + 60000) {
   }, 1000);
 }
 
-function authRedirectUrl(path = "/appointment.html") {
-  const callback = new URL(path, location.origin);
+function authRedirectUrl(path = "appointment.html") {
+  const callback = new URL(sitePath(path), location.origin);
   callback.searchParams.set("auth_next", returnPath);
   return callback.href;
 }

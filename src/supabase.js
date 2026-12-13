@@ -37,15 +37,28 @@ export const supabase = createClient(supabaseUrl, publishableKey, {
   },
 });
 
+const siteBaseUrl = new URL(import.meta.env.BASE_URL, window.location.origin);
+
+export function sitePath(value = "") {
+  const url = new URL(String(value).replace(/^\/+/, ""), siteBaseUrl);
+  if (url.origin !== siteBaseUrl.origin || !url.pathname.startsWith(siteBaseUrl.pathname)) {
+    return siteBaseUrl.pathname;
+  }
+  return `${url.pathname}${url.search}${url.hash}`;
+}
+
 export function getSupabaseFunctionName(name) {
   return isStagingProject ? "walilink-demo-api" : name;
 }
 
-export function getSafeReturnPath(value, fallback = "/appointment.html") {
+export function getSafeReturnPath(value, fallback = sitePath("appointment.html")) {
   if (!value || typeof value !== "string" || value.startsWith("//")) return fallback;
   try {
-    const url = new URL(value, window.location.origin);
-    if (url.origin !== window.location.origin) return fallback;
+    const relativeValue = value.startsWith(siteBaseUrl.pathname)
+      ? value.slice(siteBaseUrl.pathname.length)
+      : value.replace(/^\/+/, "");
+    const url = new URL(relativeValue, siteBaseUrl);
+    if (url.origin !== siteBaseUrl.origin || !url.pathname.startsWith(siteBaseUrl.pathname)) return fallback;
     return `${url.pathname}${url.search}${url.hash}`;
   } catch {
     return fallback;
@@ -53,7 +66,7 @@ export function getSafeReturnPath(value, fallback = "/appointment.html") {
 }
 
 export function loginUrl(returnPath) {
-  return `/auth.html?next=${encodeURIComponent(getSafeReturnPath(returnPath))}`;
+  return `${sitePath("auth.html")}?next=${encodeURIComponent(getSafeReturnPath(returnPath))}`;
 }
 
 export function errorMessage(error) {

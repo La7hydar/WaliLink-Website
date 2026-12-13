@@ -1,4 +1,4 @@
-import { getSafeReturnPath, supabase, loginUrl } from "./supabase.js";
+import { getSafeReturnPath, loginUrl, sitePath, supabase } from "./supabase.js";
 
 const navbar = document.querySelector("#navbarCollapse");
 if (navbar) {
@@ -6,10 +6,10 @@ if (navbar) {
   enrollmentCta?.remove();
 
   const registrationLink = navbar.querySelector('.navbar-nav a[data-i18n="nav.register"]');
-  const authControls = document.createElement("div");
+  const authControls = navbar.querySelector(".auth-shell-controls") || document.createElement("div");
   authControls.className = "auth-shell-controls d-flex flex-wrap align-items-center gap-2";
   authControls.setAttribute("aria-live", "polite");
-  navbar.append(authControls);
+  if (!navbar.contains(authControls)) navbar.append(authControls);
   let currentSession = null;
 
   const render = async (session) => {
@@ -29,7 +29,7 @@ if (navbar) {
     const user = session.user;
     const startEnrollment = document.createElement("a");
     startEnrollment.className = "btn btn-primary btn-sm";
-    startEnrollment.href = "/pendaftaran-resmi.html";
+    startEnrollment.href = sitePath("pendaftaran-resmi.html");
     startEnrollment.textContent = "Pendaftaran Resmi";
     authControls.append(startEnrollment);
 
@@ -49,7 +49,7 @@ if (navbar) {
         logout.disabled = false;
         window.alert("Tidak dapat keluar saat ini. Silakan coba kembali.");
       } else {
-        location.assign("/");
+        location.assign(sitePath());
       }
     });
     authControls.append(logout);
@@ -62,7 +62,7 @@ if (navbar) {
     }
     const params = new URLSearchParams(location.search);
     if (params.get("flow") === "recovery" && data.session) {
-      location.replace(`/auth.html?flow=recovery`);
+      location.replace(`${sitePath("auth.html")}?flow=recovery`);
       return;
     }
     const authReturn = params.get("auth_next");
@@ -81,9 +81,9 @@ if (navbar) {
   registrationLink?.addEventListener("click", (event) => {
     event.preventDefault();
     if (currentSession?.user?.email_confirmed_at) {
-      location.assign("/pendaftaran-resmi.html");
+      location.assign(sitePath("pendaftaran-resmi.html"));
       return;
     }
-    location.assign(loginUrl("/pendaftaran-resmi.html"));
+    location.assign(loginUrl("pendaftaran-resmi.html"));
   });
 }

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Masuk atau Daftar - WaliLink</title>
+  <script>
+    (function () {
+      var theme = localStorage.getItem("am-theme") === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link href="css/admissions.css?v=20261210-light-auth" rel="stylesheet">
+  <script>
+    window.onTurnstileLoad = function () {};
+  </script>
+  <script async defer src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"></script>
+</head>
+<body class="admissions-page">
+  <main class="container py-5">
+    <div class="auth-toolbar">
+      <a class="btn btn-link" href="/">← Kembali ke website</a>
+      <button id="auth-theme-toggle" class="auth-theme-toggle" type="button" aria-label="Ubah tema">
+        <span id="auth-theme-icon" aria-hidden="true">☼</span>
+        <span id="auth-theme-label">Mode terang</span>
+      </button>
+    </div>
+    <section class="admissions-card mx-auto">
+      <h1 class="h2">Akun WaliLink</h1>
+      <p>Gunakan akun terverifikasi untuk mengajukan pendaftaran dan mengakses berkas.</p>
+      <button id="google-login" class="btn btn-outline-primary w-100 mb-3" type="button">Masuk/Daftar dengan Google</button>
+      <div id="turnstile-widget" class="my-3" aria-label="Verifikasi keamanan"></div>
+      <form id="login-form">
+        <h2 class="h4">Masuk</h2>
+        <label class="form-label" for="login-email">Email</label>
+        <input class="form-control mb-3" id="login-email" name="email" type="email" autocomplete="email" required>
+        <label class="form-label" for="login-password">Kata sandi</label>
+        <input class="form-control mb-3" id="login-password" name="password" type="password" autocomplete="current-password" required>
+        <button class="btn btn-primary w-100" type="submit">Masuk</button>
+        <div class="d-flex justify-content-between mt-3">
+          <a href="#signup" data-auth-view="signup">Buat akun</a>
+          <a href="#reset" data-auth-view="reset">Lupa kata sandi?</a>
+        </div>
+      </form>
+      <form id="signup-form" hidden>
+        <h2 class="h4">Daftar akun wali</h2>
+        <label class="form-label" for="signup-name">Nama lengkap</label>
+        <input class="form-control mb-3" id="signup-name" name="fullName" type="text" autocomplete="name" maxlength="100" required>
+        <label class="form-label" for="signup-email">Email</label>
+        <input class="form-control mb-3" id="signup-email" name="email" type="email" autocomplete="email" required>
+        <label class="form-label" for="signup-password">Kata sandi (minimal 8 karakter)</label>
+        <input class="form-control mb-3" id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+        <label class="form-label" for="signup-password-confirm">Konfirmasi kata sandi</label>
+        <input class="form-control mb-3" id="signup-password-confirm" name="passwordConfirm" type="password" autocomplete="new-password" minlength="8" required>
+        <button class="btn btn-primary w-100" type="submit">Daftar</button>
+        <a href="#login" data-auth-view="login">Kembali ke masuk</a>
+      </form>
+      <section id="email-confirmation-panel" hidden>
+        <h2 class="h4">Cek email kamu</h2>
+        <p>Tautan verifikasi sudah dikirim. Buka tautan tersebut sebelum masuk atau mengajukan pendaftaran.</p>
+        <p id="confirmation-email" class="small text-break"></p>
+        <button id="resend-confirmation" class="btn btn-outline-primary w-100" type="button">Kirim ulang email verifikasi</button>
+        <a class="d-block mt-3" href="#login" data-auth-view="login">Kembali ke masuk</a>
+      </section>
+      <form id="reset-form" hidden>
+        <h2 class="h4">Lupa kata sandi</h2>
+        <p>Masukkan email akun. Kami akan mengirim tautan untuk mengatur kata sandi baru.</p>
+        <label class="form-label" for="reset-email">Email</label>
+        <input class="form-control mb-3" id="reset-email" name="email" type="email" autocomplete="email" required>
+        <button class="btn btn-primary w-100" type="submit">Kirim tautan reset</button>
+        <a class="d-block mt-3" href="#login" data-auth-view="login">Kembali ke masuk</a>
+      </form>
+      <form id="new-password-form" hidden>
+        <h2 class="h4">Buat kata sandi baru</h2>
+        <label class="form-label" for="new-password">Kata sandi baru (minimal 8 karakter)</label>
+        <input class="form-control mb-3" id="new-password" name="password" type="password" minlength="8" autocomplete="new-password" required>
+        <label class="form-label" for="new-password-confirm">Konfirmasi kata sandi</label>
+        <input class="form-control mb-3" id="new-password-confirm" name="passwordConfirm" type="password" minlength="8" autocomplete="new-password" required>
+        <button class="btn btn-primary w-100" type="submit">Simpan kata sandi</button>
+      </form>
+      <p id="auth-message" class="mt-3 mb-0" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <script type="module" src="/src/auth-page.js"></script>
+</body>
+</html>

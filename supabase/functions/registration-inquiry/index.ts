@@ -8,8 +8,6 @@ const corsHeaders = {
 };
 
 const maxBodyBytes = 4096;
-const programs = new Set(["tahfidz", "islamic_studies", "arabic_language", "other"]);
-
 function jsonResponse(status: number, body: Record<string, string>): Response {
     return new Response(JSON.stringify(body), {
         status,
@@ -82,10 +80,12 @@ Deno.serve(async (req: Request) => {
     const input = parsed;
     const guardianName = typeof input.guardianName === "string" ? input.guardianName.trim() : "";
     const email = typeof input.email === "string" ? input.email.trim().toLowerCase() : "";
-    const program = typeof input.program === "string" ? input.program : "";
-    const studentAge = input.studentAge;
+    const studentBirthDate = typeof input.studentBirthDate === "string" ? input.studentBirthDate : "";
     const message = typeof input.message === "string" ? input.message.trim() : "";
     const website = typeof input.website === "string" ? input.website.trim() : "";
+    const birthDate = /^\d{4}-\d{2}-\d{2}$/.test(studentBirthDate)
+        ? new Date(`${studentBirthDate}T00:00:00.000Z`)
+        : null;
 
     if (website) {
         return jsonResponse(200, { message: "Inquiry received." });
@@ -96,11 +96,10 @@ Deno.serve(async (req: Request) => {
         || /[\u0000-\u001f\u007f]/.test(guardianName)
         || email.length > 254
         || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-        || !programs.has(program)
-        || typeof studentAge !== "number"
-        || !Number.isInteger(studentAge)
-        || studentAge < 4
-        || studentAge > 25
+        || !birthDate
+        || Number.isNaN(birthDate.getTime())
+        || birthDate.toISOString().slice(0, 10) !== studentBirthDate
+        || studentBirthDate > new Date().toISOString().slice(0, 10)
         || message.length > 500
         || input.consent !== true
     ) {
@@ -126,8 +125,7 @@ Deno.serve(async (req: Request) => {
             body: JSON.stringify({
                 guardian_name: guardianName,
                 guardian_email: email,
-                program,
-                student_age: studentAge,
+                student_birth_date: studentBirthDate,
                 message,
                 consented_at: new Date().toISOString(),
             }),

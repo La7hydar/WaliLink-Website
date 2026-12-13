@@ -1,0 +1,332 @@
+.admissions-page {
+  min-height: 100vh;
+  color: #31483b;
+  background:
+    radial-gradient(ellipse at 10% 12%, rgba(201, 76, 54, 0.13), transparent 28rem),
+    radial-gradient(ellipse at 92% 78%, rgba(36, 132, 83, 0.16), transparent 32rem),
+    linear-gradient(135deg, #f4f0e5 0%, #edf4ec 52%, #eef1f8 100%);
+}
+
+.admissions-page main {
+  position: relative;
+}
+
+.password-toggle-wrapper,
+.password-toggle-container {
+  position: relative;
+}
+
+.password-toggle-input {
+  padding-right: 3rem !important;
+}
+
+.password-toggle-button {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  right: 0.55rem;
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: #526357;
+  cursor: pointer;
+}
+
+.password-toggle-button:hover {
+  background: rgba(39, 99, 68, 0.1);
+}
+
+.password-toggle-button:focus-visible {
+  outline: 2px solid #276344;
+  outline-offset: 2px;
+}
+
+.password-toggle-button svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.password-toggle-container > .password-toggle-button {
+  top: 1.75rem;
+}
+
+.auth-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.auth-toolbar .btn-link {
+  color: #276344;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-toolbar .btn-link:hover {
+  color: #b94734;
+}
+
+.auth-theme-toggle {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid #d5e0d4;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.76);
+  color: #28523a;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 0.35rem 1rem rgba(39, 67, 47, 0.08);
+}
+
+.auth-theme-toggle:hover {
+  border-color: #b6cdb9;
+  background: #fff;
+}
+
+.admissions-card {
+  position: relative;
+  overflow: hidden;
+  max-width: 640px;
+  padding: clamp(1.25rem, 5vw, 2.5rem);
+  border: 1px solid rgba(115, 145, 116, 0.25);
+  border-radius: 1.4rem;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(247, 224, 188, 0.55), transparent 20rem),
+    linear-gradient(145deg, #fffefa, #f0f6ee 72%, #f2f1f8);
+  box-shadow: 0 1.5rem 4rem rgba(34, 59, 42, 0.15);
+}
+
+.admissions-card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.35rem;
+  background: linear-gradient(90deg, #258451, #e0a849 55%, #c94c36);
+  content: "";
+}
+
+.admissions-card h1 {
+  color: #173d2b;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.admissions-card > p {
+  color: #596a5e;
+}
+
+.admissions-card form,
+.admissions-card > section {
+  padding: clamp(1rem, 3vw, 1.4rem);
+  border: 1px solid #dce7dc;
+  border-radius: 1rem;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(235, 244, 234, 0.93));
+  box-shadow: 0 0.65rem 1.75rem rgba(42, 74, 51, 0.07);
+}
+
+.admissions-card h2 {
+  color: #285b3c;
+  font-weight: 700;
+}
+
+.admissions-card .form-label {
+  color: #465c4b;
+  font-weight: 600;
+}
+
+.admissions-card .form-control {
+  min-height: 2.8rem;
+  border: 1px solid #d2ded3;
+  border-radius: 0.7rem;
+  background: #fbfcf8;
+  color: #263b2d;
+}
+
+.admissions-card .form-control:focus {
+  border-color: #4a9b69;
+  background: #fff;
+  box-shadow: 0 0 0 0.22rem rgba(49, 142, 82, 0.16);
+}
+
+.admissions-card .btn-primary {
+  border-color: #24784a;
+  border-radius: 0.75rem;
+  background: linear-gradient(110deg, #278451, #17633f);
+  box-shadow: 0 0.45rem 1rem rgba(33, 113, 68, 0.2);
+  font-weight: 700;
+}
+
+.admissions-card .btn-primary:hover {
+  border-color: #145536;
+  background: linear-gradient(110deg, #1d7142, #124d34);
+}
+
+#google-login {
+  min-height: 2.9rem;
+  border-color: #ced9e8;
+  border-radius: 0.75rem;
+  background: linear-gradient(110deg, #fff, #eef3fb);
+  color: #325583;
+  font-weight: 700;
+}
+
+#google-login:hover {
+  border-color: #afc2dc;
+  background: #e8eff9;
+}
+
+.admissions-card a:not(.btn) {
+  color: #26734a;
+  font-weight: 600;
+  text-decoration-color: rgba(38, 115, 74, 0.3);
+  text-underline-offset: 0.18em;
+}
+
+.admissions-card a:not(.btn):hover {
+  color: #b34835;
+}
+
+#turnstile-widget {
+  display: flex;
+  justify-content: center;
+  min-height: 0;
+  margin: 0.75rem 0;
+}
+
+#auth-message:not(:empty) {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #ead3c9;
+  border-radius: 0.7rem;
+  background: #fff2eb;
+  color: #9d392b !important;
+}
+
+#auth-message.text-success:not(:empty) {
+  border-color: #c9dfcb;
+  background: #edf7ec;
+  color: #245c36 !important;
+}
+
+html[data-theme="dark"] .admissions-page {
+  color: #d7e5da;
+  background:
+    radial-gradient(ellipse at 10% 12%, rgba(201, 76, 54, 0.14), transparent 28rem),
+    radial-gradient(ellipse at 92% 78%, rgba(36, 132, 83, 0.17), transparent 32rem),
+    linear-gradient(135deg, #101a14, #14221a 55%, #171a24);
+}
+
+html[data-theme="dark"] .auth-toolbar .btn-link,
+html[data-theme="dark"] .admissions-card a:not(.btn) {
+  color: #9bd3a9;
+}
+
+html[data-theme="dark"] .auth-theme-toggle {
+  border-color: #385445;
+  background: #1d3025;
+  color: #e0efe3;
+}
+
+html[data-theme="dark"] .auth-theme-toggle:hover {
+  background: #254332;
+}
+
+html[data-theme="dark"] .admissions-card {
+  border-color: #334d3c;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(184, 127, 54, 0.15), transparent 20rem),
+    linear-gradient(145deg, #18271e, #1a2c20 72%, #202230);
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.28);
+}
+
+html[data-theme="dark"] .admissions-card h1 {
+  color: #eff8f0;
+}
+
+html[data-theme="dark"] .admissions-card > p,
+html[data-theme="dark"] .admissions-card .form-label {
+  color: #c2d3c6;
+}
+
+html[data-theme="dark"] .admissions-card form,
+html[data-theme="dark"] .admissions-card > section {
+  border-color: #344c3a;
+  background: linear-gradient(145deg, #1c3023, #202b25);
+}
+
+html[data-theme="dark"] .admissions-card h2 {
+  color: #a9ddb3;
+}
+
+html[data-theme="dark"] .admissions-card .form-control {
+  border-color: #3b5744;
+  background: #15231b;
+  color: #eff8f0;
+}
+
+html[data-theme="dark"] .admissions-card .form-control:focus {
+  border-color: #5da875;
+  background: #182920;
+}
+
+html[data-theme="dark"] #google-login {
+  border-color: #445879;
+  background: linear-gradient(110deg, #202d40, #263248);
+  color: #c7d9f6;
+}
+
+html[data-theme="dark"] #google-login:hover {
+  background: #2b3a51;
+}
+
+html[data-theme="dark"] #auth-message:not(:empty) {
+  border-color: #71453d;
+  background: #382720;
+  color: #ffc2ae !important;
+}
+
+html[data-theme="dark"] #auth-message.text-success:not(:empty) {
+  border-color: #385b3d;
+  background: #1d3524;
+  color: #b8e4bf !important;
+}
+
+.admissions-card [hidden] {
+  display: none !important;
+}
+
+.admission-request-card,
+.document-folder-card,
+.admin-request-card {
+  border: 1px solid #e3e8ef;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  background: #fff;
+}
+
+.document-progress {
+  min-height: 1.5rem;
+}
+
+#registration-status,
+#auth-message,
+#documents-status,
+#admin-status {
+  overflow-wrap: anywhere;
+}

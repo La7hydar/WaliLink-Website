@@ -10,7 +10,8 @@
     <script>
         (function () {
             var theme = localStorage.getItem("am-theme") === "light" ? "light" : "dark";
-            var lang = localStorage.getItem("am-lang") === "id" ? "id" : "en";
+            var storedLang = localStorage.getItem("am-lang");
+            var lang = storedLang === "id" || storedLang === "ar" ? storedLang : "en";
             document.documentElement.setAttribute("data-theme", theme);
             document.documentElement.setAttribute("lang", lang);
         })();
@@ -24,7 +25,7 @@
     <link href="lib/animate/animate.min.css" rel="stylesheet">
     <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
     <link href="css/bootstrap.min.css" rel="stylesheet">
-    <link href="css/style.css?v=20261018-portrait-testimonials" rel="stylesheet">
+    <link href="css/style.css?v=20261212-account-visual" rel="stylesheet">
 </head>
 
 <body>
@@ -54,26 +55,27 @@
         </div>
     </div>
 
-    <nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top p-0">
-        <a href="index.html" class="navbar-brand d-none d-lg-flex align-items-center border-end px-4 px-lg-5">
+    <nav class="navbar navbar-expand-xl bg-white navbar-light sticky-top p-0">
+        <a href="index.html" class="navbar-brand d-none d-xl-flex align-items-center border-end px-4 px-xl-5">
             <img src="img/logo.jpg" alt="Pondok Pesantren Al-Munawwarah">
         </a>
-        <button type="button" class="navbar-brand navbar-toggler d-lg-none d-flex align-items-center" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" data-i18n-aria="nav.toggle">
+        <button type="button" class="navbar-brand navbar-toggler d-xl-none d-flex align-items-center" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" data-i18n-aria="nav.toggle">
             <img src="img/logo.jpg" alt="Pondok Pesantren Al-Munawwarah">
         </button>
-        <div class="site-prefs d-flex d-lg-none align-items-center me-3 ms-auto">
+        <div class="site-prefs d-flex d-xl-none align-items-center me-3 ms-auto">
             <button type="button" class="site-pref-btn theme-toggle" data-i18n-aria="theme.toggle" title="Toggle dark mode">
                 <i class="fas fa-moon"></i>
             </button>
             <button type="button" class="lang-btn active" data-lang="en">EN</button>
             <button type="button" class="lang-btn" data-lang="id">ID</button>
+            <button type="button" class="lang-btn" data-lang="ar" aria-label="العربية" title="العربية">ع</button>
         </div>
         <div class="collapse navbar-collapse" id="navbarCollapse">
             <div class="navbar-nav ms-auto p-4 p-lg-0">
                 <a href="index.html" class="nav-item nav-link" data-i18n="nav.home">Home</a>
                 <a href="about.html" class="nav-item nav-link" data-i18n="nav.about">About</a>
                 <a href="courses.html" class="nav-item nav-link" data-i18n="nav.programs">Programs</a>
-                <a href="appointment.html" class="nav-item nav-link active" data-i18n="nav.register">Registration</a>
+                <a href="pendaftaran-resmi.html" class="nav-item nav-link" data-i18n="nav.register">Pendaftaran Santri</a>
                 <div class="nav-item dropdown">
                     <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" data-i18n="nav.pages">Pages</a>
                     <div class="dropdown-menu bg-light m-0">
@@ -85,14 +87,15 @@
                 </div>
                 <a href="contact.html" class="nav-item nav-link" data-i18n="nav.contact">Contact</a>
             </div>
-            <div class="site-prefs d-none d-lg-flex align-items-center px-4 py-3 py-lg-0 pe-lg-3">
+            <div class="site-prefs d-none d-xl-flex align-items-center px-4 py-3 py-xl-0 pe-xl-3">
                 <button type="button" class="site-pref-btn theme-toggle" data-i18n-aria="theme.toggle" title="Toggle dark mode">
                     <i class="fas fa-moon"></i>
                 </button>
                 <button type="button" class="lang-btn active" data-lang="en">EN</button>
                 <button type="button" class="lang-btn" data-lang="id">ID</button>
+                <button type="button" class="lang-btn" data-lang="ar" aria-label="العربية" title="العربية">ع</button>
             </div>
-            <a href="appointment.html" class="btn btn-primary py-4 px-lg-5 d-none d-lg-block"><span data-i18n="nav.apply">Apply Now</span><i class="fa fa-arrow-right ms-3"></i></a>
+            <a href="pendaftaran-resmi.html" class="btn btn-primary py-3 px-xl-4 d-none d-xl-block"><span data-i18n="nav.apply">Daftar Santri</span><i class="fa fa-arrow-right ms-3"></i></a>
         </div>
     </nav>
 
@@ -109,62 +112,81 @@
         </div>
     </div>
 
-    <div class="container-xxl py-6 story-section" data-reveal>
+    <section class="container-xxl pt-4" aria-labelledby="official-registration-title">
+        <div class="container">
+            <div class="alert alert-primary registration-notice d-flex flex-wrap justify-content-between align-items-center gap-3 mb-0">
+                <div>
+                    <h2 id="official-registration-title" class="h5 mb-1">Pendaftaran resmi calon santri</h2>
+                    <p class="mb-0">Isi data dan dokumen, simpan sebagai draf, lalu pantau hasil pemeriksaan pondok. Satu email wali dapat digunakan untuk beberapa anak.</p>
+                </div>
+                <a class="btn btn-primary" href="pendaftaran-resmi.html">Mulai pendaftaran resmi</a>
+            </div>
+        </div>
+    </section>
+
+    <div id="guardian-account-request" class="container-xxl py-6 story-section" data-reveal>
         <div class="container">
             <div class="row g-5">
                 <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="position-relative overflow-hidden ps-5 pt-5 h-100" style="min-height: 400px;">
-                        <img class="position-absolute w-100 h-100" src="img/Manasik Haji 3.png" alt="Santri mengikuti praktik manasik haji" style="object-fit: cover;">
-                        <img class="position-absolute top-0 start-0 bg-white pe-3 pb-3" src="img/Azmi Syahid.jpeg" alt="Ustadz Gus Azmi Syahid" style="width: 180px; height: 240px; object-fit: cover;">
+                    <div class="guardian-account-visual">
+                        <img src="img/Penutupan Ujian.png" alt="Santri Al-Munawwarah berkumpul di depan gedung pesantren">
                     </div>
                 </div>
                 <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
-                    <h6 class="text-primary text-uppercase mb-2" data-i18n="register.kicker">Enroll Your Child</h6>
-                    <h1 class="display-6 mb-4" data-i18n="register.title">Plan a Visit or Register Your Child at Al-Munawwarah</h1>
-                    <p class="mb-4" data-i18n="register.formIntro">Send an initial registration inquiry. Our team will contact you about the next steps.</p>
+                    <div class="guardian-account-panel">
+                    <h6 class="text-primary text-uppercase mb-2">Akses akun wali</h6>
+                    <h1 class="display-6 mb-4">Pengajuan Akses Akun WaliLink</h1>
+                    <p id="registration-form-intro" class="mb-4">Formulir ini untuk wali yang anaknya sudah resmi terdaftar dan tercatat di pondok. Pengajuan akses akun terpisah dari pendaftaran resmi santri.</p>
                     <form id="registration-form" novalidate>
+                        <p class="form-text mb-1" data-i18n="form.requiredNote">Fields marked * are required. The message is optional.</p>
                         <div class="row g-3">
-                            <div class="col-sm-6">
+                            <div class="col-12 col-xl-6">
                                 <div class="form-floating">
-                                    <input type="text" class="form-control border-0 bg-light" id="gname" name="guardianName" placeholder="Guardian's Full Name" autocomplete="name" maxlength="100" required>
-                                    <label for="gname" data-i18n="form.guardianName">Guardian's Full Name</label>
+                                    <input type="text" class="form-control border-0 bg-light" id="gname" name="guardianName" data-i18n-placeholder="form.guardianNamePlaceholder" placeholder="Guardian's Full Name" autocomplete="name" maxlength="100" required>
+                                    <label for="gname" data-i18n="form.guardianName">Guardian's Full Name *</label>
                                 </div>
                             </div>
-                            <div class="col-sm-6">
+                            <div class="col-12 col-xl-6">
                                 <div class="form-floating">
-                                    <input type="email" class="form-control border-0 bg-light" id="gmail" name="email" placeholder="Your Email" autocomplete="email" maxlength="254" required>
-                                    <label for="gmail" data-i18n="form.email">Your Email</label>
+                                    <input type="email" class="form-control border-0 bg-light" id="gmail" name="email" data-i18n-placeholder="form.emailPlaceholder" placeholder="Your Email" autocomplete="email" maxlength="254" required>
+                                    <label for="gmail" data-i18n="form.email">Your Email *</label>
                                 </div>
                             </div>
-                            <div class="col-sm-6">
+                            <div id="guardian-password-fields" class="col-12 col-xl-6 d-none">
                                 <div class="form-floating">
-                                    <select class="form-select border-0 bg-light" id="cname" name="program" required>
-                                        <option value="" selected disabled data-i18n="form.selectProgram">Select a program</option>
-                                        <option value="tahfidz" data-i18n="form.programTahfidz">Tahfidz Al-Qur'an</option>
-                                        <option value="islamic_studies" data-i18n="form.programIslamic">Islamic Studies</option>
-                                        <option value="arabic_language" data-i18n="form.programArabic">Arabic Language</option>
-                                        <option value="other" data-i18n="form.programOther">Other</option>
-                                    </select>
-                                    <label for="cname" data-i18n="form.program">Program of Interest</label>
+                                    <input type="password" class="form-control border-0 bg-light" id="guardian-password" name="password" data-i18n-placeholder="form.passwordPlaceholder" placeholder="Create Password" autocomplete="new-password" minlength="8" maxlength="72">
+                                    <label for="guardian-password" data-i18n="form.password">Create Password *</label>
                                 </div>
                             </div>
-                            <div class="col-sm-6">
+                            <div id="guardian-password-confirm-fields" class="col-12 col-xl-6 d-none">
                                 <div class="form-floating">
-                                    <input type="number" class="form-control border-0 bg-light" id="cage" name="studentAge" placeholder="Student Age" min="4" max="25" step="1" required>
-                                    <label for="cage" data-i18n="form.age">Student Age</label>
+                                    <input type="password" class="form-control border-0 bg-light" id="guardian-password-confirm" name="passwordConfirm" data-i18n-placeholder="form.confirmPasswordPlaceholder" placeholder="Confirm Password" autocomplete="new-password" minlength="8" maxlength="72">
+                                    <label for="guardian-password-confirm" data-i18n="form.confirmPassword">Confirm Password *</label>
+                                </div>
+                            </div>
+                            <div class="col-12 col-xl-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control border-0 bg-light" id="student-full-name" name="studentName" data-i18n-placeholder="form.studentNamePlaceholder" placeholder="Child's Full Name" autocomplete="off" maxlength="150" required>
+                                    <label for="student-full-name" data-i18n="form.studentName">Child's Full Name *</label>
+                                </div>
+                            </div>
+                            <div class="col-12 col-xl-6">
+                                <div class="form-floating">
+                                    <input type="date" class="form-control border-0 bg-light" id="student-birth-date" name="studentBirthDate" autocomplete="off" required>
+                                    <label for="student-birth-date" data-i18n="form.birthDate">Child's Date of Birth *</label>
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-floating">
-                                    <textarea class="form-control border-0 bg-light" placeholder="Message" id="message" name="message" maxlength="500" style="height: 150px"></textarea>
-                                    <label for="message" data-i18n="form.message">Message</label>
+                                    <textarea class="form-control border-0 bg-light" data-i18n-placeholder="form.messagePlaceholder" placeholder="Message" id="message" name="message" maxlength="500" style="height: 150px"></textarea>
+                                    <label for="message" data-i18n="form.optionalMessage">Message (optional)</label>
                                 </div>
                                 <small class="form-text" data-i18n="form.messageNotice">Do not include passwords, financial details, or sensitive medical information.</small>
                             </div>
                             <div class="col-12">
                                 <div class="form-check">
                                     <input class="form-check-input" type="checkbox" id="registration-consent" name="consent" required>
-                                    <label class="form-check-label" for="registration-consent" data-i18n="form.consent">I agree that the pondok may use this information to respond to my registration inquiry.</label>
+                                    <label class="form-check-label" for="registration-consent" data-i18n="form.consent">I agree to verify my email and allow the pondok to review this request. *</label>
                                 </div>
                             </div>
                             <div class="visually-hidden" aria-hidden="true">
@@ -173,45 +195,56 @@
                             </div>
                             <div class="col-12">
                                 <p id="registration-status" class="mb-0" role="status" aria-live="polite"></p>
-                                <button id="registration-submit" class="btn btn-primary w-100 py-3" type="submit" data-i18n="form.submit">Submit</button>
+                                <button id="registration-submit" class="btn btn-primary w-100 py-3" type="submit" data-i18n="form.submit">Submit registration request</button>
                             </div>
                         </div>
                     </form>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
+    <dialog id="registration-success-dialog" class="registration-success-dialog" aria-labelledby="registration-success-title" aria-describedby="registration-success-description">
+        <div class="registration-success-card">
+            <button type="button" id="registration-success-close" class="registration-success-close" aria-label="Close">×</button>
+            <h2 id="registration-success-title" data-i18n="form.requestPopupTitle">Check your email</h2>
+            <p id="registration-success-description" data-i18n="form.requestPopupText">We sent a verification link to this email. Verify it so your request can enter the operator review queue. After approval, create your WaliLink account in the app.</p>
+            <p id="registration-success-email" class="registration-success-email"></p>
+            <a class="btn btn-primary w-100" href="https://mail.google.com/" target="_blank" rel="noopener noreferrer" data-i18n="form.openGmail">Open Gmail</a>
+        </div>
+    </dialog>
+
     <div class="container-xxl py-6 story-section" data-reveal>
         <div class="container">
             <div class="text-center mx-auto mb-5" style="max-width: 700px;">
                 <h6 class="text-primary text-uppercase mb-2" data-i18n="register.kicker">Enroll Your Child</h6>
-                <h2 class="display-6 mb-4" data-i18n="register.stepsTitle">How the enrollment inquiry works</h2>
+                <h2 id="registration-steps-title" class="display-6 mb-4" data-i18n="register.stepsTitle">How guardian account review works</h2>
             </div>
             <div class="row g-4">
                 <div class="col-lg-4">
                     <article class="journey-card h-100" data-reveal>
                         <span class="journey-number">01</span>
-                        <h3 class="h4" data-i18n="register.step1">1. Share your details</h3>
-                        <p class="mb-0" data-i18n="register.step1Text">Tell us how to reach you and which program interests your child.</p>
+                        <h3 id="registration-step1-title" class="h4" data-i18n="register.step1">1. Create your account</h3>
+                        <p id="registration-step1-text" class="mb-0" data-i18n="register.step1Text">Your password is sent directly to Supabase Authentication and is never shown to the pondok operator.</p>
                     </article>
                 </div>
                 <div class="col-lg-4">
                     <article class="journey-card h-100" data-reveal>
                         <span class="journey-number">02</span>
-                        <h3 class="h4" data-i18n="register.step2">2. We receive your inquiry</h3>
-                        <p class="mb-0" data-i18n="register.step2Text">Your form is saved to the admissions inquiry database for the pondok team.</p>
+                        <h3 id="registration-step2-title" class="h4" data-i18n="register.step2">2. Verify your email</h3>
+                        <p id="registration-step2-text" class="mb-0" data-i18n="register.step2Text">After email confirmation, your account request is sent to the authorized operator for review.</p>
                     </article>
                 </div>
                 <div class="col-lg-4">
                     <article class="journey-card h-100" data-reveal>
                         <span class="journey-number">03</span>
-                        <h3 class="h4" data-i18n="register.step3">3. Continue with our team</h3>
-                        <p class="mb-0" data-i18n="register.step3Text">The team follows up to explain requirements and the official enrollment process.</p>
+                        <h3 id="registration-step3-title" class="h4" data-i18n="register.step3">3. Wait for operator approval</h3>
+                        <p id="registration-step3-text" class="mb-0" data-i18n="register.step3Text">The operator verifies your email against pondok records. Guardian data remains unavailable until approval.</p>
                     </article>
                 </div>
             </div>
-            <p class="text-muted text-center mt-4 mb-0" data-i18n="register.privacyNote">Only the information needed to respond is requested. Please do not send passwords, payment details, or sensitive health information.</p>
+            <p id="registration-privacy-note" class="text-muted text-center mt-4 mb-0" data-i18n="register.privacyNote">An account request does not enroll a student. The operator can approve only after an official guardian and student record is available. Do not send passwords, payment details, or sensitive health information in the message field.</p>
         </div>
     </div>
 
@@ -284,8 +317,8 @@
     <script src="lib/waypoints/waypoints.min.js"></script>
     <script src="lib/owlcarousel/owl.carousel.min.js"></script>
     <script src="js/main.js"></script>
-    <script src="js/site.js?v=20261018-portrait-testimonials"></script>
-    <script src="js/registration.js"></script>
+    <script src="js/site.js?v=20261210-scroll-effects"></script>
+    <script type="module" src="/src/registration-access.js"></script>
 </body>
 
 </html>
